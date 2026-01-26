@@ -1,0 +1,352 @@
+import hou
+import viewerstate.utils as su
+
+class State(object):
+    MSG = "LMB: Add Point. Shift+LMB: Move Point (XZ). MMB: Move Height. Scroll: Resize Point."
+
+    def __init__(self, **kwargs):
+        self.__dict__.update(kwargs)
+
+        self.pressed = False
+        self.index = 0    
+        self.node = None
+        self.geometry = None
+        self.highlight_index = -1 
+        
+        # Height dragging state
+        self.dragging = False
+        self.drag_idx = -1
+        self.drag_start_y = 0.0
+        self.drag_mouse_start_y = 0.0
+
+        # XZ dragging state
+        self.dragging_xz = False
+        
+        self.text_drawable = None
+
+        self.point_drawable = hou.GeometryDrawable(self.scene_viewer, hou.drawableGeometryType.Point, "point",
+            params = {
+                "radius": 8,
+                "color1": (1.0, 1.0, 1.0, 1.0),
+                "style": hou.drawableGeometryPointStyle.LinearCircle,
+                "use_cd": True 
+            }
+        )
+        self.poly_guide = hou.GeometryDrawableGroup("poly_guide")
+        self.poly_guide.addDrawable(self.point_drawable)
+
+    def show(self, visible):
+        self.poly_guide.show(visible)
+        if self.text_drawable:
+            if not visible:
+                self.text_drawable.show(False)
+
+    def pointCount(self):
+        try:
+            return self.node.parm("points").evalAsInt()
+        except:
+            return 0
+
+    def primCount(self):
+        try:
+            return self.node.parm("prims").evalAsInt()
+        except:
+            return 0
+
+    def start(self):
+        if not self.pressed:
+            self.scene_viewer.beginStateUndo("Add point and line")
+            
+            self.index = self.pointCount()
+            self.node.parm("points").insertMultiParmInstance(self.index)
+            
+            # --- Sync Pscale Multiparm ---
+            # Try to add an instance to pscale multiparm to match the new point
+            try:
+                self.node.parm("pscale").insertMultiParmInstance(self.index)
+                # Set default value
+                self.node.parm("valf%d" % self.index).set(1.0)
+            except:
+                pass
+
+            if self.highlight_index != -1 and self.highlight_index != self.index:
+                prim_idx = self.primCount()
+                self.node.parm("prims").insertMultiParmInstance(prim_idx)
+                pattern = f"{self.highlight_index} {self.index}"
+                self.node.parm("prim%d" % prim_idx).set(pattern)
+
+        self.pressed = True
+
+    def finish(self):
+        if self.pressed:
+            self.scene_viewer.endStateUndo()
+        self.pressed = False
+
+    def onEnter(self, kwargs):
+        self.node = kwargs["node"]
+        if not self.node:
+            raise
+  
+        if self.text_drawable is None:
+            self.text_drawable = hou.TextDrawable(self.scene_viewer, "distance_info")
+            self.text_drawable.setParams({
+                "color1": hou.Color((1.0, 1.0, 0.0)),
+                "font_size": 16,
+                "bold": True
+            })
+            self.text_drawable.show(False)
+
+        self.geometry = self.node.geometry()
+        self.updateDrawableGeo()
+        self.show(True)
+        self.scene_viewer.setPromptMessage(State.MSG)
+
+    def onInterrupt(self, kwargs):
+        self.show(False)
+        self.finish()
+
+    def onResume(self, kwargs):
+        self.show(True)
+        self.updateDrawableGeo()
+        self.scene_viewer.setPromptMessage(State.MSG)
+
+    def updateDrawableGeo(self):
+        if not self.node:
+            return
+
+        display_geo = hou.Geometry()
+        cd_attrib = display_geo.addAttrib(hou.attribType.Point, "Cd", (0.0, 1.0, 0.0))
+        pscale_attrib = display_geo.addAttrib(hou.attribType.Point, "pscale", 1.0)
+
+        count = self.pointCount()
+        for i in range(count):
+            try:
+                if self.node.parm("usept%d" % i).eval():
+                    pos = self.node.parmTuple("pt%d" % i).eval()
+                    pt = display_geo.createPoint()
+                    pt.setPosition(pos)
+                    
+                    scale_val = 1.0
+                    try:
+                        scale_val = self.node.parm("valf%d" % i).eval()
+                    except:
+                        pass
+                    pt.setAttribValue(pscale_attrib, scale_val)
+                    
+                    if i == self.highlight_index:
+                        pt.setAttribValue(cd_attrib, (1.0, 0.0, 0.0))
+                    else:
+                        pt.setAttribValue(cd_attrib, (0.0, 1.0, 0.0))
+            except:
+                continue
+
+        self.poly_guide.setGeometry(display_geo)
+
+    def findTheClosestPoint(self, ui_event):
+        viewport = self.scene_viewer.curViewport()
+        mouse_x = ui_event.device().mouseX()
+        mouse_y = ui_event.device().mouseY()
+        cursor_pos = hou.Vector2(mouse_x, mouse_y)
+        
+        min_dist = float('inf')
+        closest_idx = -1
+        count = self.pointCount()
+
+        for i in range(count):
+            try:
+                if self.node.parm("usept%d" % i).eval():
+                    pt_pos_tuple = self.node.parmTuple("pt%d" % i).eval()
+                    world_pos = hou.Vector3(pt_pos_tuple)
+                    screen_coords = viewport.mapToScreen(world_pos)
+                    screen_pos = hou.Vector2(screen_coords[0], screen_coords[1])
+                    dist = screen_pos.distanceTo(cursor_pos)
+                    
+                    # Simple distance threshold in pixels
+                    if dist < min_dist and dist < 40:
+                        min_dist = dist
+                        closest_idx = i
+            except:
+                continue
+        
+        if self.highlight_index != closest_idx:
+            self.highlight_index = closest_idx
+            self.updateDrawableGeo()
+
+    def onMouseWheelEvent(self, kwargs):
+        """ Handles mouse wheel scroll to resize pscale """
+        ui_event = kwargs["ui_event"]
+        
+        # Only act if we are hovering over a point
+        if self.highlight_index == -1:
+            return False
+
+        # Calculate delta
+        scroll_val = ui_event.device().mouseWheel()
+        # Hold Shift for finer control, Ctrl for faster
+        multiplier = 0.1
+        if ui_event.device().isShiftKey(): multiplier = 0.01
+        if ui_event.device().isCtrlKey(): multiplier = 0.5
+        
+        delta = scroll_val * multiplier
+
+        # Get parameter name (valf# inside pscale multiparm)
+        parm_name = "valf%d" % self.highlight_index
+        parm = self.node.parm(parm_name)
+
+        if parm:
+            current_val = parm.eval()
+            new_val = max(0.001, current_val + delta) # Prevent negative or zero scale
+            parm.set(new_val)
+            
+            # Update visuals
+            self.updateDrawableGeo()
+            
+            if self.text_drawable:
+                # Calculate screen position for the text
+                pt_pos = self.node.parmTuple("pt%d" % self.highlight_index).eval()
+                world_pos = hou.Vector3(pt_pos)
+                viewport = self.scene_viewer.curViewport()
+                screen_pos = viewport.mapToScreen(world_pos)
+
+                self.text_drawable.setParams({
+                    "text": f"Scale: {new_val:.3f}",
+                    "translate": (screen_pos[0] + 15, screen_pos[1] + 20, 0)
+                })
+                self.text_drawable.show(True)
+            
+            return True
+            
+        return False
+
+    def onMouseEvent(self, kwargs):
+        ui_event = kwargs["ui_event"]
+        device = ui_event.device()
+        reason = ui_event.reason()
+        
+        origin, direction = ui_event.ray()
+        position = su.cplaneIntersection(self.scene_viewer, origin, direction)
+
+        is_shift = device.isShiftKey()
+
+        if is_shift:
+            self.point_drawable.setParams({"style": hou.drawableGeometryPointStyle.Frame})
+        else:
+            self.point_drawable.setParams({"style": hou.drawableGeometryPointStyle.LinearCircle})
+
+        if reason == hou.uiEventReason.Located:
+            if not self.dragging and not self.dragging_xz:
+                self.findTheClosestPoint(ui_event)
+                
+            if self.highlight_index == -1 and self.text_drawable:
+                self.text_drawable.show(False)
+
+        elif reason == hou.uiEventReason.Start:
+            
+            if device.isLeftButton() and is_shift:
+                self.findTheClosestPoint(ui_event)
+                if self.highlight_index != -1:
+                    self.dragging_xz = True
+                    self.drag_idx = self.highlight_index
+                    self.scene_viewer.beginStateUndo("Move Point XZ")
+
+            elif device.isLeftButton():
+                self.findTheClosestPoint(ui_event)
+                self.start() 
+                
+                final_pos = hou.Vector3(position) 
+                if self.highlight_index != -1:
+                    prev_pt_val = self.node.parmTuple("pt%d" % self.highlight_index).eval()
+                    final_pos[1] = prev_pt_val[1] 
+                
+                self.node.parm("usept%d" % self.index).set(1)
+                self.node.parmTuple("pt%d" % self.index).set(final_pos)
+                
+                self.highlight_index = self.index
+                self.updateDrawableGeo()
+
+            # --- MMB: Drag Height ---
+            elif device.isMiddleButton():
+                if self.highlight_index != -1:
+                    self.dragging = True
+                    self.drag_idx = self.highlight_index
+                    self.scene_viewer.beginStateUndo("Move Point Height")
+                    
+                    pt_val = self.node.parmTuple("pt%d" % self.drag_idx).eval()
+                    self.drag_start_y = pt_val[1]
+                    self.drag_mouse_start_y = device.mouseY()
+                    
+                    if self.text_drawable:
+                        self.text_drawable.show(True)
+
+        elif reason == hou.uiEventReason.Active:
+            
+            # --- Update Add Point Position (LMB Dragging new point) ---
+            if device.isLeftButton() and not self.dragging_xz:
+                current_y = self.node.parmTuple("pt%d" % self.index).eval()[1]
+                drag_pos = hou.Vector3(position[0], current_y, position[2])
+                self.node.parmTuple("pt%d" % self.index).set(drag_pos)
+                self.updateDrawableGeo()
+
+            # --- Update XZ Drag (Shift + LMB) ---
+            elif self.dragging_xz:
+                current_pt_val = self.node.parmTuple("pt%d" % self.drag_idx).eval()
+                current_y = current_pt_val[1]
+                new_pos = hou.Vector3(position[0], current_y, position[2])
+                self.node.parmTuple("pt%d" % self.drag_idx).set(new_pos)
+                self.updateDrawableGeo()
+
+            # --- Update Height Drag (MMB) ---
+            elif self.dragging:
+                current_mouse_y = device.mouseY()
+                delta = (current_mouse_y - self.drag_mouse_start_y) * 0.05
+                
+                cur_pos = self.node.parmTuple("pt%d" % self.drag_idx).eval()
+                new_y = self.drag_start_y + delta
+                new_pos = hou.Vector3(cur_pos[0], new_y, cur_pos[2])
+                
+                self.node.parmTuple("pt%d" % self.drag_idx).set(new_pos)
+                self.updateDrawableGeo()
+
+                if self.text_drawable:
+                    dist = new_y - self.drag_start_y
+                    viewport = self.scene_viewer.curViewport()
+                    screen_pos = viewport.mapToScreen(new_pos)
+                    
+                    self.text_drawable.setParams({
+                        "text": f"DY: {dist:.3f}",
+                        "translate": (screen_pos[0] + 15, screen_pos[1], 0)
+                    })
+
+        elif reason == hou.uiEventReason.Changed:
+            if self.pressed:
+                self.finish()
+            
+            if self.dragging_xz:
+                self.scene_viewer.endStateUndo()
+                self.dragging_xz = False
+
+            if self.dragging:
+                self.scene_viewer.endStateUndo()
+                self.dragging = False
+                if self.text_drawable:
+                    self.text_drawable.show(False)
+
+        return True
+
+    def onDraw(self, kwargs):
+        handle = kwargs["draw_handle"]
+        self.poly_guide.draw(handle)
+        
+        if self.text_drawable:
+            self.text_drawable.draw(handle)
+
+def createViewerStateTemplate():
+    state_typename = kwargs["type"].definition().sections()["DefaultState"].contents()
+    state_label = "PS::tunnel skeleton::1.0"
+    state_cat = hou.sopNodeTypeCategory()
+
+    template = hou.ViewerStateTemplate(state_typename, state_label, state_cat)
+    template.bindFactory(State)
+    template.bindIcon(kwargs["type"].icon())
+
+    return template
