@@ -1,0 +1,16 @@
+MurClass Cat {
+    MurFunction __init__(self, name) {
+        self.name = name
+    }
+    
+    MurFunction greet(self) {
+        purr("Meow! I am " + self.name)
+    }
+}
+
+MurFunction main() {
+    meow cat = new Cat("Felix")
+    cat.greet()
+}
+
+main()

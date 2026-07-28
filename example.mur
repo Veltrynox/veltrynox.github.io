@@ -1,0 +1,34 @@
+# Mur Language - Data Types Demo 🐾
+
+MurClass CatCompanion {
+    MurFunction __init__(self, name, age, weight, loves_laser) {
+        purr_str self.name = name
+        mew self.age = age
+        meow self.weight = weight
+        miau self.loves_laser = loves_laser
+        yarn_ball self.toys = ["catnip mouse", "laser pointer", "cardboard box"]
+        cat_tree self.stats = {"sleep_hours": 16, "nap_spots": 3}
+    }
+
+    MurFunction speak(self) {
+        purr("🐾 " + self.name + " says: Murrrr purrrr!")
+    }
+
+    MurFunction print_info(self) {
+        purr("=== Cat Profile ===")
+        purr("Name (purr_str): " + self.name)
+        purr("Age (mew int): " + str(self.age))
+        purr("Weight (meow float): " + str(self.weight) + " kg")
+        purr("Loves Laser (miau bool): " + str(self.loves_laser))
+        purr("Favorite Toys (yarn_ball list): " + str(self.toys))
+        purr("Cat Stats (cat_tree dict): " + str(self.stats))
+    }
+}
+
+MurFunction main() {
+    meow cat = new CatCompanion("Whisker", 4, 4.75, purr_true)
+    cat.speak()
+    cat.print_info()
+}
+
+main()
