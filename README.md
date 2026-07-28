@@ -1,6 +1,6 @@
 # 🐾 Mur Programming Language
 
-**Mur** is a minimal, cat-inspired proof-of-concept programming language designed for maximum fun with minimal code footprint!
+**Mur** is a minimal, cat-inspired programming language designed for maximum fun with minimal code footprint!
 
 ---
 
