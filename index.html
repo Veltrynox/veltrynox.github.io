@@ -265,27 +265,68 @@ main();
 
   <script>
     function transpileMurToJS(code) {
-      let js = code;
-      js = js.replace(/\bMurClass\b/g, 'class');
-      js = js.replace(/\bMurFunction\b/g, 'function');
-      
-      // Data types
-      js = js.replace(/\bmew\b/g, 'let');
-      js = js.replace(/\bmeow\b/g, 'let');
-      js = js.replace(/\bpurr_str\b/g, 'let');
-      js = js.replace(/\bmiau\b/g, 'let');
-      js = js.replace(/\byarn_ball\b/g, 'let');
-      js = js.replace(/\bcat_tree\b/g, 'let');
-      
-      // Booleans & Null
-      js = js.replace(/\bpurr_true\b/g, 'true');
-      js = js.replace(/\bhiss_false\b/g, 'false');
-      js = js.replace(/\bempty_bowl\b/g, 'null');
-      
-      // Print & Error
-      js = js.replace(/\bpurr\b/g, 'console.log');
-      js = js.replace(/\bhisss\b/g, 'throw new Error');
-      return js;
+      let lines = code.split('\n');
+      let braceDepth = 0;
+      let classDepth = -1;
+
+      let jsLines = lines.map(line => {
+        let trimmed = line.trim();
+
+        // 1. Convert comments starting with # to //
+        if (trimmed.startsWith('#')) {
+          return '//' + trimmed.slice(1);
+        }
+        let lineCode = line.replace(/#.*$/, match => '//' + match.slice(1));
+
+        // 2. Class detection
+        if (/\bMurClass\b/.test(lineCode)) {
+          classDepth = braceDepth;
+          lineCode = lineCode.replace(/\bMurClass\b/g, 'class');
+        }
+
+        // 3. Method vs Function syntax
+        if (/\bMurFunction\b/.test(lineCode)) {
+          if (classDepth !== -1 && braceDepth > classDepth) {
+            // Inside class method: remove MurFunction keyword for JS method syntax
+            lineCode = lineCode.replace(/\bMurFunction\b\s*/g, '');
+          } else {
+            // Standalone function
+            lineCode = lineCode.replace(/\bMurFunction\b/g, 'function');
+          }
+        }
+
+        // 4. Data types -> let
+        lineCode = lineCode.replace(/\bmew\b\s+/g, 'let ');
+        lineCode = lineCode.replace(/\bmeow\b\s+/g, 'let ');
+        lineCode = lineCode.replace(/\bpurr_str\b\s+/g, 'let ');
+        lineCode = lineCode.replace(/\bmiau\b\s+/g, 'let ');
+        lineCode = lineCode.replace(/\byarn_ball\b\s+/g, 'let ');
+        lineCode = lineCode.replace(/\bcat_tree\b\s+/g, 'let ');
+
+        // 5. Booleans & Null
+        lineCode = lineCode.replace(/\bpurr_true\b/g, 'true');
+        lineCode = lineCode.replace(/\bhiss_false\b/g, 'false');
+        lineCode = lineCode.replace(/\bempty_bowl\b/g, 'null');
+
+        // 6. Actions
+        lineCode = lineCode.replace(/\bpurr\b/g, 'console.log');
+        lineCode = lineCode.replace(/\bhisss\b/g, 'throw new Error');
+
+        // Track braces
+        for (let char of lineCode) {
+          if (char === '{') braceDepth++;
+          if (char === '}') {
+            braceDepth--;
+            if (braceDepth <= classDepth) {
+              classDepth = -1;
+            }
+          }
+        }
+
+        return lineCode;
+      });
+
+      return jsLines.join('\n');
     }
 
     document.getElementById('runBtn').addEventListener('click', () => {
