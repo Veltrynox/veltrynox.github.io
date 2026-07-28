@@ -272,59 +272,34 @@ main();
       let jsLines = lines.map(line => {
         let trimmed = line.trim();
 
-        // 1. Comments starting with # -> //
+        // 1. Convert comments starting with # to //
         if (trimmed.startsWith('#')) {
-          return '// ' + trimmed.replace(/^#+\s*/, '');
+          return '//' + trimmed.slice(1);
         }
+        let lineCode = line.replace(/#.*$/, match => '//' + match.slice(1));
 
-        // 2. Handle inline # comments (only outside quotes)
-        let inString = false;
-        let stringChar = '';
-        let commentIndex = -1;
-
-        for (let i = 0; i < line.length; i++) {
-          let char = line[i];
-          if ((char === '"' || char === "'") && (i === 0 || line[i-1] !== '\\')) {
-            if (!inString) {
-              inString = true;
-              stringChar = char;
-            } else if (char === stringChar) {
-              inString = false;
-            }
-          } else if (char === '#' && !inString) {
-            commentIndex = i;
-            break;
-          }
-        }
-
-        let lineCode = line;
-        let commentPart = '';
-        if (commentIndex !== -1) {
-          commentPart = ' // ' + line.slice(commentIndex + 1);
-          lineCode = line.slice(0, commentIndex);
-        }
-
-        // 3. Class & Method transpilation
+        // 2. Class detection
         if (/\bMurClass\b/.test(lineCode)) {
           classDepth = braceDepth;
           lineCode = lineCode.replace(/\bMurClass\b/g, 'class');
         }
 
+        // 3. Method vs Function syntax
         if (/\bMurFunction\b/.test(lineCode)) {
           if (classDepth !== -1 && braceDepth > classDepth) {
+            // Inside class method: remove MurFunction keyword for JS method syntax
             lineCode = lineCode.replace(/\bMurFunction\b\s*/g, '');
           } else {
+            // Standalone function
             lineCode = lineCode.replace(/\bMurFunction\b/g, 'function');
           }
         }
 
-        // 4. Data types -> let
-        lineCode = lineCode.replace(/\bmew\b\s+/g, 'let ');
-        lineCode = lineCode.replace(/\bmeow\b\s+/g, 'let ');
-        lineCode = lineCode.replace(/\bpurr_str\b\s+/g, 'let ');
-        lineCode = lineCode.replace(/\bmiau\b\s+/g, 'let ');
-        lineCode = lineCode.replace(/\byarn_ball\b\s+/g, 'let ');
-        lineCode = lineCode.replace(/\bcat_tree\b\s+/g, 'let ');
+        // 4. Data type keywords:
+        // Replace with `let` if declaring a local variable, but remove if assigning to `this.`
+        lineCode = lineCode.replace(/\b(mew|meow|purr_str|miau|yarn_ball|cat_tree)\s+(this\.)?/g, (match, typeKw, hasThis) => {
+          return hasThis ? 'this.' : 'let ';
+        });
 
         // 5. Booleans & Null
         lineCode = lineCode.replace(/\bpurr_true\b/g, 'true');
@@ -335,6 +310,7 @@ main();
         lineCode = lineCode.replace(/\bpurr\b/g, 'console.log');
         lineCode = lineCode.replace(/\bhisss\b/g, 'throw new Error');
 
+        // Track braces
         for (let char of lineCode) {
           if (char === '{') braceDepth++;
           if (char === '}') {
@@ -345,7 +321,7 @@ main();
           }
         }
 
-        return lineCode + commentPart;
+        return lineCode;
       });
 
       return jsLines.join('\n');
