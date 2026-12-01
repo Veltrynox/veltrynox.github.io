@@ -63,7 +63,7 @@ story = [
 story += section("Summary")
 story.append(Paragraph(
     "Tools &amp; Technical Artist who builds Unreal Engine C++ tools, shaders and procedural systems. "
-    "Film VFX at <b>DNEG</b> on <b><i>Dune (Part One)</i></b> and <b><i>Dune: Part Three</i></b>. "
+    "Film VFX at <b>DNEG</b> on <b><i>Dune: Part One</i></b> and <b><i>Dune: Part Three</i></b>. "
     "Shipped two games solo, including a VR title on the <b>Meta Quest Store</b> built in UE5 C++.", body))
 
 story += section("Experience")
@@ -80,9 +80,9 @@ story.append(bullets([
 ]))
 
 story.append(header_row("Senior Technical FX &amp; Pipeline Specialist", "2019 – 2021&nbsp;&nbsp;·&nbsp;&nbsp;2025 – 2026"))
-story.append(Paragraph("DNEG&nbsp;&nbsp;|&nbsp;&nbsp;Credits: <i>Dune (Part One)</i>, <i>Dune: Part Three</i>", sub))
+story.append(Paragraph("DNEG&nbsp;&nbsp;|&nbsp;&nbsp;Credits: <i>Dune: Part One</i>, <i>Dune: Part Three</i>", sub))
 story.append(bullets([
-    "<i>Dune (Part One)</i>: wrote a custom C++ / OpenCL sand dune simulation node. It moves sand with a "
+    "On <i>Dune: Part One</i>, wrote a custom C++ / OpenCL sand dune simulation node. It moves sand with a "
     "cellular-automata mass transfer algorithm instead of a heavy grain solver, keeping large landscapes fast to simulate.",
     "Built procedural simulation systems for large-scale environment effects, and data exchange and ingestion "
     "pipelines between procedural DCC packages and the production rendering pipeline.",

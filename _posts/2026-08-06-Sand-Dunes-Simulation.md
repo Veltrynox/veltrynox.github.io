@@ -6,7 +6,7 @@ date: 2026-08-06
 
 # Sand Dunes Simulation (Houdini C++ SOP)
 
-This custom Houdini C++ Surface Operator (SOP) node was built for sand dune dynamics simulation on the feature film *Dune (Part One)*.
+This custom Houdini C++ Surface Operator (SOP) node was built for sand dune dynamics simulation on the feature film *Dune: Part One*.
 
 Instead of relying on heavy Vellum grain solvers for large landscape sand movements, this custom SOP node (`sandDunes`) implements a fast, cellular-automata mass transfer algorithm directly on Houdini point geometry.
 
