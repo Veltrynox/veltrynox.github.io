@@ -959,3 +959,97 @@ img, video {
   background: rgba(255, 255, 255, 0.02);
 }
 
+
+/* Homepage: proof strip, role lines, skills, more link */
+.proof-strip {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 960px;
+  margin: 0 auto 2rem;
+  padding: 0;
+}
+
+.proof-strip li {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: left;
+  flex: 1 1 240px;
+  max-width: 310px;
+}
+
+.proof-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-bottom: 0.2rem;
+}
+
+.card-role {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  border-left: 3px solid var(--accent-cyan);
+  padding-left: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-role strong {
+  color: var(--accent-cyan);
+}
+
+.more-link {
+  text-align: right;
+  margin-top: 1.25rem;
+}
+
+.more-link a {
+  color: var(--accent-cyan);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--text-secondary);
+}
+
+.skills-list strong {
+  color: var(--text-primary);
+}
+
+.film-credits {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.film-credits li {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.film-credits li span {
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-left: 0.6rem;
+}
