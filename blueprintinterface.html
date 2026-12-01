@@ -103,8 +103,6 @@ public:
 
 <p>In the Blueprint all you need to do is to create an event based on the interface class and make it call any other logic you want.</p>
 
-<figure style="margin: 2rem 0;"><a href="assets/media/UE_BlueprintInterface.png"><img src="assets/media/UE_BlueprintInterface.png" alt="BP_Door Event Graph: SetDoorYaw from Door Rotation Interface passes execution and Yaw to Apply Door Yaw" width="1271" height="799" style="width: 100%; height: auto; display: block; border-radius: var(--radius-md);"></a><figcaption>BP_Door implements the interface event and forwards the requested yaw. Select the image to view it at full size.</figcaption></figure>
-
 <h2>The StateTree task</h2>
 
 <p>I bind <code>DoorRef</code> to my door and set <code>TargetYaw</code>. Inside <code>EnterState</code>, the task gets its data, checks the actor, and calls the BP event:</p>
