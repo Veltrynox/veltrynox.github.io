@@ -114,7 +114,7 @@ void ATacticalCoverPoint::BeginPlay()
 }
 ```
 
-3. **EQS queries retrieve the list instantly in O(1):**
+3. **EQS queries read the registered list directly, with no world search:**
 ```cpp
 // ✅ Optimized Approach: Zero scene scanning
 UTacticalCoverSubsystem* CoverSubsystem = GetWorld()->GetSubsystem<UTacticalCoverSubsystem>();
@@ -125,11 +125,11 @@ const auto& CoverPoints = CoverSubsystem->GetCoverPoints();
 
 ### Benchmark: The Results
 
-We profiled both approaches in C++ using `FPlatformTime` on our test map:
+I profiled both approaches in C++ using `FPlatformTime` on my test map:
 
 | Approach | Execution Time | Complexity |
 | :--- | :--- | :--- |
 | **`GetAllActorsOfClass`** | **~10.0 – 15.0 μs** | O(N) (grows with total level actors) |
 | **`UTacticalCoverSubsystem`** | **~1.1 – 1.6 μs** | O(C) (depends only on cover points) |
 
-Even on a tiny test map with only 87 actors, switching to a `UWorldSubsystem` registry yielded an **immediate ~10x speedup**. On production levels with thousands of assets, this eliminates frame stutter entirely while keeping the code clean, modular, and idiomatic to Unreal Engine 5.
+Even on a tiny test map with only 87 actors, switching to a `UWorldSubsystem` registry yielded an **immediate ~10x speedup**. The naive search grows with every actor in the level, while the registry only grows with the number of cover points, so the gap widens on production-sized levels.

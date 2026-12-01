@@ -6,7 +6,7 @@ date: 2026-11-24
 
 # Carve-o-Lantern: SDF Pumpkin Carving in VR
 
-This was a weekend project: a small VR pumpkin carving game for Meta Quest (Quest 2, Pro, 3 and 3S), built in Unreal Engine 5.8 with C++. It's packaged as **Carve-o-Lantern**. Almost nothing in the scene is a hand-made asset. The pumpkins, the table, the menus and the candle are all built at runtime from code, and the pumpkin itself is a signed distance field (SDF) that you cut into with your hands.
+This was a weekend project: a small VR pumpkin carving game for Meta Quest (Quest 2, 3, 3S and Pro), built in Unreal Engine 5.8 with C++. It's packaged as **Carve-o-Lantern**. Almost nothing in the scene is a hand-made asset. The pumpkins, the table, the menus and the candle are all built at runtime from code, and the pumpkin itself is a signed distance field (SDF) that you cut into with your hands.
 
 In this post I'll explain what the game is, how it plays, and then go into the SDF carving and the candle glow, which were the fun parts.
 
@@ -33,7 +33,7 @@ The whole game is one loop:
 The tools fall into three groups:
 
 - **Through-cutters**: paring knife, chef's knife, keyhole saw, hand drill, melon baller, pin poker, square punch. These cut all the way through the wall.
-- **Depth-limited tools**: skin peeler (3.5 mm), shaver (9 mm), deep scraper (16 mm), fine etcher, round gouge, V-gouge, flat chisel, ribbon loop, texture rake, bubble scoop. Each one stops at a fixed depth under the original skin, so you can do shaded "etched" designs without punching holes.
+- **Depth-limited tools**: skin peeler (3.5 mm), shaver (9 mm), deep scraper (16 mm), wide scraper, fine etcher, round gouge, V-gouge, flat chisel, ribbon loop, texture rake, bubble scoop. Each one stops at a fixed depth under the original skin, so you can do shaded "etched" designs without punching holes.
 - **Stamps**: star, heart, moon, triangle, bat, diamond, ghost. Press the cutter against the skin and pull the trigger once.
 
 A label above your hand shows which layer the tool tip is in (Skin, Rind, Flesh, Pulp or *Through!*) and the depth in millimetres. When a cut separates a piece from the rest of the pumpkin, that piece pops out and falls onto the table. Haptics and the scraping sound both follow how much material is being removed per second, so you can feel the difference between skimming the skin and digging in.
@@ -94,7 +94,7 @@ The grid is dense. For a carvable Classic Jack it's 115×115×93 points at 0.33 
 
 Every tool is an SDF in its own space: the tip is at the origin, the tool points along +X, and the handle extends back along -X. Spheres, cylinders, discs, boxes and cones are the standard primitives. The knife is a thin box with a slanted plane cutting its tip into a point. The rake is three spheres in a row.
 
-The stamps are 2D SDFs pushed out into 3D. Star, heart, triangle, moon and rhombus are Inigo Quilez's 2D distance functions. The bat and the ghost I built by hand from circles and boxes. Intersecting the 2D shape with a slab gives you a cookie cutter:
+The stamps are 2D SDFs pushed out into 3D. Star, heart, triangle, moon and diamond (a rhombus) are Inigo Quilez's 2D distance functions. The bat and the ghost I built by hand from circles and boxes. Intersecting the 2D shape with a slab gives you a cookie cutter:
 
 ```cpp
 const FVector2f Q(P.Y / T.Size, P.Z / T.Size);
@@ -214,4 +214,4 @@ When the candle goes in, the scene fades to night over a second or two: the sun 
 
 For a weekend, an SDF was the right call. The core carving operation is a single `max`, and depth-limited tools, falling pieces, undo, small save files and the layered glow all came from keeping a second, untouched copy of the field next to the one you carve. The rest was making it run on a Quest: chunked async remeshing, tight tool bounds, and doing all the lighting work in vertex colours and one emissive term instead of real light transport.
 
-Carve-o-Lantern is available for Meta Quest 2, Pro, 3 and 3S: **[get it on the Meta Horizon Store](https://www.meta.com/experiences/carve-o-lantern/1497913296735641/)**.
+Carve-o-Lantern is available for Meta Quest 2, 3, 3S and Pro: **[get it on the Meta Horizon Store](https://www.meta.com/experiences/carve-o-lantern/1497913296735641/)**.

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Ivan Larinin | Tools & Technical Artist (Unreal C++)
-description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and procedural systems. Film VFX at DNEG on Dune: Part One and Dune: Part Three, shipped VR game on the Meta Quest Store.
+description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and procedural systems. Film VFX at DNEG on Dune: Part One and Dune: Part Three, shipped VR game on the Meta Horizon Store.
 ---
 
 <!-- Hero: who I am in one screen -->
@@ -14,7 +14,7 @@ description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and proc
 
   <ul class="proof-strip">
     <li><span class="proof-label">Film VFX · DNEG</span><em>Dune: Part One</em> 2019–2021 · <em>Dune: Part Three</em> 2025–2026</li>
-    <li><span class="proof-label">Shipped solo</span>Carve-o-Lantern (Meta Quest Store, UE5 C++) and Star Bazaar (Godot)</li>
+    <li><span class="proof-label">Shipped solo</span>Carve-o-Lantern (Meta Horizon Store, UE5 C++) and Star Bazaar (Godot)</li>
     <li><span class="proof-label">Unreal tools</span>Quest System plugin with a Slate graph editor</li>
   </ul>
 
@@ -81,7 +81,7 @@ description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and proc
     <!-- Carve-o-Lantern (Meta Quest VR) -->
     <div class="card">
       <a href="pumpkincarve.html" class="card-media" style="display: block;">
-        <span class="card-media-badge">META QUEST STORE</span>
+        <span class="card-media-badge">META HORIZON STORE</span>
         <img src="{{ '/assets/media/pumpkin_carve_cover.jpg' | relative_url }}" alt="Carve-o-Lantern VR pumpkin carving game" loading="lazy">
       </a>
       <div class="card-body">
@@ -96,7 +96,7 @@ description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and proc
           <span class="tag tag-unity">Meta Quest</span>
         </div>
         <div class="card-footer">
-          <a href="https://www.meta.com/experiences/carve-o-lantern/1497913296735641/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🛒 Meta Store</a>
+          <a href="https://www.meta.com/experiences/carve-o-lantern/1497913296735641/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🛒 Meta Horizon Store</a>
           <a href="pumpkincarve.html" class="btn btn-secondary btn-sm">📝 Breakdown</a>
         </div>
       </div>
@@ -110,7 +110,7 @@ description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and proc
       </a>
       <div class="card-body">
         <h3 class="card-title"><a href="https://star-bazaar-beta.vercel.app" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Star Bazaar</a></h3>
-        <p class="card-role"><strong>My role:</strong> solo: design, code and release.</p>
+        <p class="card-role"><strong>My role:</strong> solo developer (design, code and release).</p>
         <p class="card-description">
           Single-player space trading strategy game made in Godot 4. You run a trading company: ships fly automated routes, you decide where to invest, grow your worlds and raise the Star Bazaar stage by stage before the term ends.
         </p>
@@ -144,7 +144,7 @@ description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and proc
       <div>
         <div class="card-media-badge">UE5 C++ PLUGIN</div>
         <h3 class="card-title" style="font-size: 1.6rem; margin-top: 0.5rem;">Quest System Plugin</h3>
-        <p class="card-role"><strong>My role:</strong> built from scratch: runtime module, editor module and graph UI.</p>
+        <p class="card-role"><strong>My role:</strong> built it from scratch, including the runtime module, editor module and graph UI.</p>
         <p class="card-description">
           Designers build quests as a visual node graph inside the Unreal editor (custom Slate graph editor). At runtime a world subsystem runs the graph as a multi-root DAG and saves quest state to JSON.
         </p>
@@ -192,6 +192,7 @@ description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and proc
         <div class="card-tags">
           <span class="tag tag-shader">Compute Shader</span>
           <span class="tag tag-shader">HLSL</span>
+          <span class="tag tag-unity">Unity</span>
           <span class="tag">Tessellation</span>
         </div>
         <div class="card-footer">

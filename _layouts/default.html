@@ -19,19 +19,19 @@
   <!-- Sticky Glassmorphic Navbar -->
   <nav class="navbar">
     <div class="nav-container">
-      <a href="#" class="nav-brand">
+      <a href="{{ '/' | relative_url }}" class="nav-brand">
         <span class="nav-brand-logo">IL</span>
         <span class="nav-brand-text">IVAN LARININ</span>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="{{ '/' | relative_url }}#contact" class="nav-link">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
         <a href="{{ '/blog.html' | relative_url }}" class="btn btn-secondary btn-sm">📝 Blog</a>
         <a href="mailto:ilarin75@gmail.com" class="btn btn-secondary btn-sm">✉️ Email</a>
-        <a href="https://www.artstation.com/ivanlarinin" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">🎨 ArtStation</a>
+        <a href="https://www.linkedin.com/in/ivan-larinin-7b935367/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">💼 LinkedIn</a>
         <a href="https://github.com/Veltrynox" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub</a>
       </div>
     </div>
@@ -45,7 +45,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p>© {{ 'now' | date: "%Y" }} Ivan Larinin • Personal Portfolio & Showcase</p>
+      <p>© {{ 'now' | date: "%Y" }} Ivan Larinin • Tools &amp; Technical Artist</p>
     </div>
   </footer>
 

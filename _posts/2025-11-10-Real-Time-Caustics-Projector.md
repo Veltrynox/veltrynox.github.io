@@ -6,14 +6,14 @@ date: 2025-11-10
 
 # Real-Time Underwater Caustics Projector Shader (URP)
 
-Simulating light refraction underwater requires dynamic caustics that project onto seabed terrain and submerged geometry without requiring expensive real-time light rendering passes.
+Underwater scenes need dynamic caustics that project onto the seabed and submerged geometry, without expensive real-time light rendering passes.
 
 This custom Universal Render Pipeline (URP) ShaderLab and HLSL shader projects animated caustics using depth-reconstructed world coordinates, ocean wave normal distortion, dual-layer panning, chromatic aberration, and mip-based blur faking.
 
 ![Real-Time Underwater Caustics Projector Demonstration]({{ '/assets/media/caustic_shader.gif' | relative_url }})
 
 ### Performance & Technical Highlights:
-* **Techniques Used:** Two blended textures, Chromatic Aberrations, and Mip-based blur faking.
+* **Techniques Used:** two blended textures, chromatic aberration and mip-based blur faking.
 * **Measured Performance:** 2.7ms @ 1080p rendering resolution.
 
 ### Key Shader Features:

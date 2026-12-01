@@ -64,14 +64,14 @@ story += section("Summary")
 story.append(Paragraph(
     "Tools &amp; Technical Artist who builds Unreal Engine C++ tools, shaders and procedural systems. "
     "Film VFX at <b>DNEG</b> on <b><i>Dune: Part One</i></b> and <b><i>Dune: Part Three</i></b>. "
-    "Shipped two games solo, including a VR title on the <b>Meta Quest Store</b> built in UE5 C++.", body))
+    "Shipped two games solo, including a VR title on the <b>Meta Horizon Store</b> built in UE5 C++.", body))
 
 story += section("Experience")
 
 story.append(header_row("Independent Game &amp; Tools Developer", "2021 – Present"))
 story.append(Paragraph("Solo&nbsp;&nbsp;|&nbsp;&nbsp;Montreal, QC", sub))
 story.append(bullets([
-    "<b>Carve-o-Lantern</b> (Meta Quest Store, UE5 C++). Shipped solo, from prototype to store release. "
+    "<b>Carve-o-Lantern</b> (Meta Horizon Store, UE5 C++). Shipped solo, from prototype to store release. "
     "The pumpkin is a signed distance field carved with 25 tools and remeshed asynchronously; "
     "a 150k-triangle pumpkin rebuilds in 17–29 ms on Quest.",
     "<b>Star Bazaar</b> (Godot 4, playable in browser). Solo design, code and release of a space trading strategy game.",

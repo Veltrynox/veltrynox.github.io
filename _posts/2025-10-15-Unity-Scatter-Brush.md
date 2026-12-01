@@ -8,7 +8,7 @@ date: 2025-10-15
 
 Manually dragging prefabs into a Unity scene, positioning them on terrain surfaces, and adjusting rotations is tedious when dressing environments.
 
-To speed up world building, I wrote a custom Unity `EditorWindow` tool called **Scatter Brush**. It allows users to create a palette of gameobject prefabs and paint them directly onto terrain geometry in the Scene View.
+To speed up world building, I wrote a custom Unity `EditorWindow` tool called **Scatter Brush**. It allows users to create a palette of GameObject prefabs and paint them directly onto terrain geometry in the Scene View.
 
 ![Unity Scatter Brush Tool Demonstration]({{ '/assets/media/scattering_unity.gif' | relative_url }})
 

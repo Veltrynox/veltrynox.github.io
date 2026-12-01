@@ -24,9 +24,14 @@
         <span class="nav-brand-text">IVAN LARININ</span>
       </a>
 
+      <ul class="nav-links">
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+
       <div class="nav-actions">
-        <a href="blog.html" class="btn btn-secondary btn-sm">📝 All Posts</a>
         <a href="index.html" class="btn btn-secondary btn-sm">🏠 Portfolio</a>
+        <a href="blog.html" class="btn btn-secondary btn-sm">📝 Blog</a>
+        <a href="https://www.linkedin.com/in/ivan-larinin-7b935367/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">💼 LinkedIn</a>
         <a href="https://github.com/Veltrynox" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub</a>
       </div>
     </div>
@@ -207,7 +212,7 @@
 }</code></pre>
         </div>
 
-        <p><strong>3. EQS queries retrieve the list instantly in O(1):</strong></p>
+        <p><strong>3. EQS queries read the registered list directly, with no world search:</strong></p>
 
         <div class="code-container">
           <div class="code-header">
@@ -222,7 +227,7 @@
         <h2>Benchmark: The Results</h2>
 
         <p>
-          We profiled both approaches in C++ using <code>FPlatformTime</code> on our test map:
+          I profiled both approaches in C++ using <code>FPlatformTime</code> on my test map:
         </p>
 
         <table>
@@ -248,7 +253,7 @@
         </table>
 
         <p>
-          Even on a tiny test map with only 87 actors, switching to a <code>UWorldSubsystem</code> registry yielded an <strong>immediate ~10x speedup</strong>. On production levels with thousands of assets, this eliminates frame stutter entirely while keeping the code clean, modular, and idiomatic to Unreal Engine 5.
+          Even on a tiny test map with only 87 actors, switching to a <code>UWorldSubsystem</code> registry yielded an <strong>immediate ~10x speedup</strong>. The naive search grows with every actor in the level, while the registry only grows with the number of cover points, so the gap widens on production-sized levels.
         </p>
 
       </article>
@@ -265,7 +270,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p>© 2026 Ivan Larinin • Technical Artist &amp; Pipeline Tools Developer</p>
+      <p>© 2026 Ivan Larinin • Tools &amp; Technical Artist</p>
     </div>
   </footer>
 

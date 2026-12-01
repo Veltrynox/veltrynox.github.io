@@ -43,7 +43,7 @@ public:
 
 ## The Blueprint side
 
-In the Blueprint all you need to do is to create an event based on the interface class and make it call any other logic you want.
+In the Blueprint all you need to do is create an event based on the interface class and make it call any other logic you want.
 
 ## The StateTree task
 
