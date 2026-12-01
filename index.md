@@ -10,10 +10,7 @@ description: Tools & Technical Artist. Unreal Engine C++ tools, shaders and proc
   <h1 class="hero-title">
     <span class="hero-title-gradient">Tools &amp; Technical Artist</span>
   </h1>
-  <p class="hero-subtitle">
-    <strong style="color: var(--text-primary); font-size: 1.25rem; display: block; margin-bottom: 0.5rem;">Unreal C++ tools, shaders and procedural systems.</strong>
-    Film VFX at DNEG on <em>Dune (Part One)</em> and <em>Dune: Part Three</em>, plus my own Unreal Engine tools and shipped games.
-  </p>
+  <p class="hero-subtitle"><strong style="color: var(--text-primary); font-size: 1.25rem;">Unreal C++ tools, shaders and procedural systems.</strong></p>
 
   <ul class="proof-strip">
     <li><span class="proof-label">Film VFX · DNEG</span><em>Dune (Part One)</em> 2019–2021 · <em>Dune: Part Three</em> 2025–2026</li>
