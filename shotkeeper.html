@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShotKeeper: A VFX Shot Notebook | Ivan Larinin</title>
+  <meta name="description" content="ShotKeeper by Ivan Larinin: a single-file browser notebook for VFX shot notes, work timers and an activity log.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201">
+</head>
+<body>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-brand-logo">IL</span>
+        <span class="nav-brand-text">IVAN LARININ</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">🏠 Portfolio</a>
+        <a href="blog.html" class="btn btn-secondary btn-sm">📝 Blog</a>
+        <a href="https://www.linkedin.com/in/ivan-larinin-7b935367/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">💼 LinkedIn</a>
+        <a href="https://github.com/Veltrynox" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <div class="article-container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>ShotKeeper</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="post-header">
+        <div class="article-meta" style="margin-bottom: 1rem;">
+          <span>📅 November 2026</span>
+          <span>•</span>
+          <span>⏱️ 2 min read</span>
+          <span>•</span>
+          <span class="tag tag-unity">JavaScript</span>
+          <span class="tag tag-shader">VFX Pipeline</span>
+          <span class="tag tag-cpp">Tools</span>
+        </div>
+        <h1 class="post-title">ShotKeeper: A VFX Shot Notebook 🎬</h1>
+      </header>
+
+      <!-- Post Content -->
+      <article class="post-content">
+
+        <figure style="margin: 0 0 2rem;"><a href="shotkeeper/index.html"><img src="assets/media/shotkeeper_app.png" alt="ShotKeeper with a shot list, notes for shot AB_0120 and the activity log" width="1400" height="820" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: var(--radius-md); border: 1px solid var(--border-light);"></a><figcaption>A shot list, a shot's notes and timer, and the activity log</figcaption></figure>
+
+        <h2>Overview</h2>
+        <p>
+          <strong>ShotKeeper</strong> is a small notebook for VFX shot work. You create shots, keep notes on each one, keep general project notes, and time your work sessions.
+        </p>
+        <p>
+          It is a single <code>index.html</code> file with no build step and no dependencies. Open it in a browser and it works.
+        </p>
+
+        <h2>Features</h2>
+        <ul>
+          <li><strong>Shots:</strong> add a shot with <strong>+</strong> and give it a code such as <code>AB_0120</code>. Shots marked as done move to the bottom of the list.</li>
+          <li><strong>Notes:</strong> each shot has its own notes, and <strong>General notes</strong> holds project-wide ones such as client preferences, paths and deadlines. Click a note to edit it in place.</li>
+          <li><strong>Search:</strong> filters shots by code and by note text.</li>
+          <li><strong>Timers:</strong> start a 20 or 40 minute session on a shot. The time remaining shows in the browser tab, and a tone plays when the session ends.</li>
+          <li><strong>Activity log:</strong> every session is logged by day, with the time spent today and a running total for each shot. Sessions stopped early are marked.</li>
+        </ul>
+
+        <div class="callout-box">
+          <div class="callout-title">💾 Saving Your Data</div>
+          <p>
+            1. <strong>Browser backup:</strong> every change is saved to <code>localStorage</code>, so a closed tab doesn't lose work.<br>
+            2. <strong>Project file:</strong> <strong>Save</strong> writes a <code>shots.json</code> file. In browsers with the File System Access API it writes to the same file each time. Other browsers download the file instead.<br>
+            3. <strong>Open:</strong> loads a previously saved <code>shots.json</code>.<br>
+            4. <strong>Privacy:</strong> notes never leave your machine. Nothing is uploaded.
+          </p>
+        </div>
+
+        <h2>Keyboard Shortcuts</h2>
+        <table>
+          <thead>
+            <tr><th>Shortcut</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Ctrl/Cmd + Enter</code></td><td>Add the note you're typing</td></tr>
+            <tr><td><code>Ctrl/Cmd + S</code></td><td>Save to <code>shots.json</code></td></tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <h3 style="margin-top: 0;">🎬 Try It</h3>
+          <p style="margin-bottom: 1rem;">Open ShotKeeper in your browser, or view the source on GitHub:</p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="shotkeeper/index.html" class="btn btn-primary btn-sm">Open ShotKeeper →</a>
+            <a href="https://github.com/Veltrynox/misc_samples/tree/shotkeeper" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Source on GitHub</a>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Back to Portfolio Button -->
+      <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-light); text-align: center;">
+        <a href="index.html" class="btn btn-primary">← Back to Portfolio</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Ivan Larinin • Tools &amp; Technical Artist</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

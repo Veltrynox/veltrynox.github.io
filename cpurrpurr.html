@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C-purr-purr: The Mur Programming Language | Ivan Larinin</title>
+  <meta name="description" content="Mur, a cat-inspired toy programming language by Ivan Larinin that transpiles to Python and JavaScript, with a browser playground.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201">
+</head>
+<body>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-brand-logo">IL</span>
+        <span class="nav-brand-text">IVAN LARININ</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">🏠 Portfolio</a>
+        <a href="blog.html" class="btn btn-secondary btn-sm">📝 Blog</a>
+        <a href="https://www.linkedin.com/in/ivan-larinin-7b935367/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">💼 LinkedIn</a>
+        <a href="https://github.com/Veltrynox" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <div class="article-container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Mur Programming Language</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="post-header">
+        <div class="article-meta" style="margin-bottom: 1rem;">
+          <span>📅 July 2026</span>
+          <span>•</span>
+          <span>⏱️ 3 min read</span>
+          <span>•</span>
+          <span class="tag tag-cpp">Python</span>
+          <span class="tag tag-unity">JavaScript</span>
+          <span class="tag tag-shader">Transpiler</span>
+        </div>
+        <h1 class="post-title">C-purr-purr: The Mur Programming Language 🐾</h1>
+      </header>
+
+      <!-- Post Content -->
+      <article class="post-content">
+
+        <figure style="margin: 0 0 2rem;"><a href="c-purr-purr/index.html"><img src="assets/media/mur_playground.png" alt="The Mur web playground: a Mur program in the editor and its output in the console" width="1400" height="820" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: var(--radius-md); border: 1px solid var(--border-light);"></a><figcaption>The Mur web playground running the data types demo</figcaption></figure>
+
+        <h2>Overview</h2>
+        <p>
+          <strong>Mur</strong> is a small, cat-inspired programming language. Classes are <code>MurClass</code>, functions are <code>MurFunction</code>, you print with <code>purr(...)</code> and throw with <code>hisss(...)</code>.
+        </p>
+        <p>
+          Mur has no runtime of its own. A Mur program is transpiled line by line into a host language and then run. There are two backends:
+        </p>
+        <ul>
+          <li><strong>Python CLI</strong> (<code>mur.py</code>, about 80 lines): turns Mur into Python and runs it with <code>exec</code>.</li>
+          <li><strong>Web playground</strong> (<code>index.html</code>): turns Mur into JavaScript in the browser and shows the program's output in a console panel.</li>
+        </ul>
+
+        <h2>Keywords</h2>
+        <table>
+          <thead>
+            <tr><th>Mur</th><th>Python</th><th>JavaScript</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>MurClass</code></td><td><code>class</code></td><td><code>class</code></td></tr>
+            <tr><td><code>MurFunction</code></td><td><code>def</code></td><td><code>function</code>, or a method inside a class</td></tr>
+            <tr><td><code>purr(...)</code></td><td><code>print(...)</code></td><td><code>console.log(...)</code></td></tr>
+            <tr><td><code>hisss(...)</code></td><td><code>raise Exception(...)</code></td><td><code>throw new Error(...)</code></td></tr>
+            <tr><td><code>new</code></td><td>removed</td><td><code>new</code></td></tr>
+            <tr><td><code>purr_true</code> / <code>hiss_false</code></td><td><code>True</code> / <code>False</code></td><td><code>true</code> / <code>false</code></td></tr>
+            <tr><td><code>empty_bowl</code></td><td><code>None</code></td><td><code>null</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Declarations take a type keyword: <code>mew</code> (int), <code>meow</code> (float), <code>purr_str</code> (string), <code>miau</code> (bool), <code>yarn_ball</code> (list) and <code>cat_tree</code> (dict). The types are documentation only and are not checked. In Python the keyword is dropped. In JavaScript it becomes <code>let</code>, or is dropped when the target is <code>this.</code>.
+        </p>
+
+        <h2>Example</h2>
+
+        <div class="code-container">
+          <div class="code-header">
+            <span>example.mur</span>
+            <span>Mur</span>
+          </div>
+          <pre><code><span class="code-cmnt"># Mur Language - Data Types Demo 🐾</span>
+
+<span class="code-kw">MurClass</span> <span class="code-type">CatCompanion</span> {
+    <span class="code-kw">MurFunction</span> <span class="code-func">__init__</span>(self, name, age, weight, loves_laser) {
+        <span class="code-type">purr_str</span> self.name = name
+        <span class="code-type">mew</span> self.age = age
+        <span class="code-type">meow</span> self.weight = weight
+        <span class="code-type">miau</span> self.loves_laser = loves_laser
+        <span class="code-type">yarn_ball</span> self.toys = [<span class="code-str">"catnip mouse"</span>, <span class="code-str">"laser pointer"</span>, <span class="code-str">"cardboard box"</span>]
+        <span class="code-type">cat_tree</span> self.stats = {<span class="code-str">"sleep_hours"</span>: <span class="code-str">16</span>, <span class="code-str">"nap_spots"</span>: <span class="code-str">3</span>}
+    }
+
+    <span class="code-kw">MurFunction</span> <span class="code-func">speak</span>(self) {
+        <span class="code-func">purr</span>(<span class="code-str">"🐾 "</span> + self.name + <span class="code-str">" says: Murrrr purrrr!"</span>)
+    }
+}
+
+<span class="code-kw">MurFunction</span> <span class="code-func">main</span>() {
+    <span class="code-type">meow</span> cat = <span class="code-kw">new</span> <span class="code-type">CatCompanion</span>(<span class="code-str">"Whisker"</span>, <span class="code-str">4</span>, <span class="code-str">4.75</span>, <span class="code-kw">purr_true</span>)
+    cat.<span class="code-func">speak</span>()
+}
+
+<span class="code-func">main</span>()</code></pre>
+        </div>
+
+        <div class="callout-box">
+          <div class="callout-title">💡 How the Transpilers Work</div>
+          <p>
+            1. <strong>Keyword rewriting:</strong> each line goes through a set of word-boundary regex substitutions that map Mur keywords to the host language.<br>
+            2. <strong>Python blocks:</strong> braces become indentation. A line ending in <code>{</code> becomes a <code>:</code> header and opens a level, and a line starting with <code>}</code> closes one.<br>
+            3. <strong>JavaScript blocks:</strong> braces are kept. The playground tracks brace depth so that a <code>MurFunction</code> inside a <code>MurClass</code> becomes a method, and one outside becomes a <code>function</code>. <code>#</code> comments become <code>//</code>.<br>
+            4. <strong>Running:</strong> the CLI runs the Python with <code>exec</code>. The playground runs the JavaScript with <code>new Function</code> and captures <code>console.log</code> for its console panel.
+          </p>
+        </div>
+
+        <p>
+          The two backends follow their host languages, so playground programs use <code>constructor</code> and <code>this</code>, and CLI programs use <code>__init__</code> and <code>self</code>.
+        </p>
+
+        <h2>Running It</h2>
+
+        <div class="code-container">
+          <div class="code-header">
+            <span>Terminal</span>
+            <span>Shell</span>
+          </div>
+          <pre><code>python3 mur.py example.mur</code></pre>
+        </div>
+
+        <p>Or open the playground in the browser and press <strong>Run Code</strong>.</p>
+
+        <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <h3 style="margin-top: 0;">🐾 Try It</h3>
+          <p style="margin-bottom: 1rem;">Open the web playground, or browse the interpreter and example scripts on GitHub:</p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="c-purr-purr/index.html" class="btn btn-primary btn-sm">Open the Playground →</a>
+            <a href="https://github.com/Veltrynox/misc_samples/tree/C-purr-purr" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Source on GitHub</a>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Back to Portfolio Button -->
+      <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-light); text-align: center;">
+        <a href="index.html" class="btn btn-primary">← Back to Portfolio</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Ivan Larinin • Tools &amp; Technical Artist</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
